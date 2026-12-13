@@ -6,6 +6,7 @@
     "dev": "next dev -p 3330",
     "build": "next build",
     "start": "next start -p 3330",
+    "start:pm2": "pm2 start npm --name ai-studio-applet -- run start",
     "lint": "eslint .",
     "clean": "next clean"
   },

@@ -200,6 +200,7 @@ export function AdminView() {
                       { label: 'i-Government', href: '/i-government' },
                       { label: 'Aspirants Directory & Profiles', href: '/aspirants' },
                       { label: 'Member & Candidate Portal', href: '/portal' },
+                      { label: 'Charter Signature Page', href: '/charter' },
                     ].map((mod) => (
                       <li key={mod.href} className="flex items-center justify-between">
                         <span>{mod.label}</span>

@@ -9,6 +9,7 @@ import {
   Download,
   Eraser,
   FileCheck2,
+  Lock,
   Maximize2,
   Minimize2,
   QrCode,
@@ -116,6 +117,10 @@ export function CharterView() {
   const handleSignSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
+    if (state.minimalView) {
+      setFormError('Charter signing is currently deactivated while Minimal View mode is enabled.');
+      return;
+    }
     if (!confirmedRead) {
       setFormError(
         'Please confirm you have read and understood The Independents Charter 2027 (Articles 1–10 and Schedules A–C).'
@@ -520,10 +525,39 @@ export function CharterView() {
 
         {/* Right: Signature Page Form (PDF p. 14), Certificate & Registry Verifier */}
         <div className="lg:col-span-5 space-y-6">
-          <form
-            onSubmit={handleSignSubmit}
-            className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 space-y-4"
-          >
+          {state.minimalView ? (
+            <section
+              aria-label="Charter signing deactivated"
+              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 space-y-3"
+            >
+              <div className="flex items-center gap-2 text-[var(--red-600)]">
+                <Lock className="w-5 h-5 shrink-0" />
+                <h2 className="font-display text-xl font-bold text-[var(--color-ink)]">
+                  {lang === 'en' ? 'Signature Page — Deactivated' : 'Ukurasa wa Sahihi — Umezimwa'}
+                </h2>
+              </div>
+              <p className="text-sm text-[var(--color-muted)] leading-relaxed">
+                {lang === 'en'
+                  ? 'Signing The Independents Charter 2027 is temporarily deactivated while Minimal View mode is on. You can still read the full Charter, Schedules A–C, and download the official PDF.'
+                  : 'Kutia sahihi Mkataba wa Wahuru 2027 kumesitishwa kwa muda wakati hali ya Minimal View imewashwa. Bado unaweza kusoma Mkataba wote, Ratiba A–C, na kupakua PDF rasmi.'}
+              </p>
+              <div className="pt-2 border-t border-[var(--color-border)]">
+                <a
+                  href={CHARTER_PDF_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--green-600)] hover:underline"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Official Charter 2027 PDF</span>
+                </a>
+              </div>
+            </section>
+          ) : (
+            <form
+              onSubmit={handleSignSubmit}
+              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 space-y-4"
+            >
             <div className="flex items-center gap-2">
               <FileCheck2 className="w-5 h-5 text-[var(--green-600)]" />
               <h2 className="font-display text-xl font-bold text-[var(--color-ink)]">
@@ -744,6 +778,7 @@ export function CharterView() {
               Sign Charter 2027 & Issue Pledge Card
             </button>
           </form>
+          )}
 
           {/* Generated Charter Pledge Card */}
           {activeCertificate && (

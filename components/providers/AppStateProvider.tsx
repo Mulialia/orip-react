@@ -97,7 +97,7 @@ function createInitialState(): PersistedAppState {
     lang: 'en',
     dataSaver: false,
     offlineSimulated: false,
-    minimalView: false,
+    minimalView: true,
     adminAuthenticated: false,
     profile: {
       id: 'user-mary',
