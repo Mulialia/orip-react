@@ -56,7 +56,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         navItems[0], // Home
         navItems[1], // Charter
         navItems[2], // ORIP
-        { href: '/admin', label: t(UI_COPY.nav.admin, state.lang), shortLabel: t(UI_COPY.nav.admin, state.lang), icon: ShieldCheck },
       ]
     : [
         navItems[0], // Home
@@ -148,12 +147,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {state.lang === 'en' ? 'EN / SW' : 'SW / EN'}
             </button>
 
-            <Link
-              href="/join"
-              className="h-10 px-4 inline-flex items-center justify-center rounded-lg bg-[var(--green-600)] hover:bg-[var(--green-700)] text-[var(--on-green)] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-            >
-              {t(UI_COPY.nav.join, state.lang)}
-            </Link>
+            {!state.minimalView && (
+              <Link
+                href="/join"
+                className="h-10 px-4 inline-flex items-center justify-center rounded-lg bg-[var(--green-600)] hover:bg-[var(--green-700)] text-[var(--on-green)] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              >
+                {t(UI_COPY.nav.join, state.lang)}
+              </Link>
+            )}
           </div>
         </div>
         <div className="flag-band flag-band-thin" aria-hidden="true" />
@@ -277,18 +278,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link href="/portal" className="hover:text-white transition-colors">
                   Portal
                 </Link>
+                <Link href="/admin" className="hover:text-white transition-colors">
+                  Admin
+                </Link>
+                {state.adminAuthenticated && (
+                  <button
+                    type="button"
+                    onClick={resetDemoData}
+                    className="px-2.5 py-1.5 rounded border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
+                  >
+                    Reset Demo Data
+                  </button>
+                )}
               </>
             )}
-            <Link href="/admin" className="hover:text-white transition-colors">
-              Admin
-            </Link>
-            <button
-              type="button"
-              onClick={resetDemoData}
-              className="px-2.5 py-1.5 rounded border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
-            >
-              Reset Demo Data
-            </button>
           </div>
         </div>
       </footer>
@@ -298,7 +301,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label="Mobile bottom navigation"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--color-paper)]/95 backdrop-blur-md border-t border-[var(--color-border)] pb-safe"
       >
-        <div className={`grid ${mobileBottomTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-5'} h-16 items-center`}>
+        <div className={`grid ${mobileBottomTabs.length === 3 ? 'grid-cols-3' : 'grid-cols-5'} h-16 items-center`}>
           {mobileBottomTabs.map((item) => {
             const Icon = item.icon;
             const active =
@@ -403,30 +406,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {/* Quick Links */}
             <div className="space-y-2 pt-1">
               {!state.minimalView && (
-                <Link
-                  href="/aspirants"
-                  onClick={() => setMobileSheetOpen(false)}
-                  className="min-h-[44px] w-full px-4 rounded-xl border border-[var(--color-border)] flex items-center justify-between text-sm font-semibold"
-                >
-                  <span>National Aspirants Directory</span>
-                  <Users className="w-4 h-4 text-[var(--green-600)]" />
-                </Link>
+                <>
+                  <Link
+                    href="/aspirants"
+                    onClick={() => setMobileSheetOpen(false)}
+                    className="min-h-[44px] w-full px-4 rounded-xl border border-[var(--color-border)] flex items-center justify-between text-sm font-semibold"
+                  >
+                    <span>National Aspirants Directory</span>
+                    <Users className="w-4 h-4 text-[var(--green-600)]" />
+                  </Link>
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileSheetOpen(false)}
+                    className="min-h-[44px] w-full px-4 rounded-xl border border-[var(--color-border)] flex items-center justify-between text-sm font-semibold"
+                  >
+                    <span>Admin Controls</span>
+                    <ShieldCheck className="w-4 h-4 text-[var(--green-600)]" />
+                  </Link>
+                  <Link
+                    href="/join"
+                    onClick={() => setMobileSheetOpen(false)}
+                    className="min-h-[44px] w-full px-4 rounded-xl bg-[var(--green-600)] text-[var(--on-green)] flex items-center justify-center text-sm font-semibold"
+                  >
+                    {t(UI_COPY.nav.join, state.lang)}
+                  </Link>
+                </>
               )}
-              <Link
-                href="/admin"
-                onClick={() => setMobileSheetOpen(false)}
-                className="min-h-[44px] w-full px-4 rounded-xl border border-[var(--color-border)] flex items-center justify-between text-sm font-semibold"
-              >
-                <span>Admin Controls</span>
-                <ShieldCheck className="w-4 h-4 text-[var(--green-600)]" />
-              </Link>
-              <Link
-                href="/join"
-                onClick={() => setMobileSheetOpen(false)}
-                className="min-h-[44px] w-full px-4 rounded-xl bg-[var(--green-600)] text-[var(--on-green)] flex items-center justify-center text-sm font-semibold"
-              >
-                {t(UI_COPY.nav.join, state.lang)}
-              </Link>
               <div className="flex items-center justify-between pt-2">
                 <button
                   type="button"
@@ -435,16 +440,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   {state.offlineSimulated ? 'Disable Offline Mode' : 'Test Offline Mode'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetDemoData();
-                    setMobileSheetOpen(false);
-                  }}
-                  className="text-xs font-medium text-[var(--red-600)] underline cursor-pointer"
-                >
-                  Reset Demo Data
-                </button>
+                {!state.minimalView && state.adminAuthenticated && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetDemoData();
+                      setMobileSheetOpen(false);
+                    }}
+                    className="text-xs font-medium text-[var(--red-600)] underline cursor-pointer"
+                  >
+                    Reset Demo Data
+                  </button>
+                )}
               </div>
             </div>
           </div>

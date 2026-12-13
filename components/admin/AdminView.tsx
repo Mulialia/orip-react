@@ -63,7 +63,7 @@ export function AdminView() {
               Admin Controls & Minimal View
             </h1>
             <p className="text-xs sm:text-sm text-neutral-300">
-              Switch Minimal View mode on or off to lock or unlock i-Government, Aspirants, and Portal.
+              Switch Minimal View mode on or off to lock or unlock i-Government, Aspirants, Portal, Join / Login, and Charter signing.
             </p>
           </div>
           {state.adminAuthenticated && (
@@ -200,6 +200,7 @@ export function AdminView() {
                       { label: 'i-Government', href: '/i-government' },
                       { label: 'Aspirants Directory & Profiles', href: '/aspirants' },
                       { label: 'Member & Candidate Portal', href: '/portal' },
+                      { label: 'Join / Login', href: '/join' },
                       { label: 'Charter Signature Page', href: '/charter' },
                     ].map((mod) => (
                       <li key={mod.href} className="flex items-center justify-between">
@@ -223,7 +224,6 @@ export function AdminView() {
                       { label: 'Home', href: '/' },
                       { label: 'The Independents Charter 2027', href: '/charter' },
                       { label: 'ORIP Register & Rules', href: '/orip' },
-                      { label: 'Join / Login', href: '/join' },
                     ].map((mod) => (
                       <li key={mod.href} className="flex items-center justify-between">
                         <Link href={mod.href} className="hover:underline text-[var(--color-ink)]">

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Building2, FileCheck2, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Building2, FileCheck2, Lock } from 'lucide-react';
 import { useAppState } from '@/components/providers/AppStateProvider';
 
 export function MinimalViewGate({
@@ -43,7 +43,7 @@ export function MinimalViewGate({
               {moduleName} is Currently Locked
             </h1>
             <p className="text-sm sm:text-base text-[var(--color-muted)] max-w-lg mx-auto leading-relaxed">
-              This section is temporarily unavailable while Minimal View mode is enabled. You can still read and sign The Independents Charter 2027 and explore ORIP.
+              This section is temporarily unavailable while Minimal View mode is enabled. You can still read The Independents Charter 2027 and explore ORIP.
             </p>
           </div>
 
@@ -68,16 +68,6 @@ export function MinimalViewGate({
             >
               <Building2 className="w-4 h-4 text-[var(--green-600)]" />
               <span>ORIP</span>
-            </Link>
-          </div>
-
-          <div className="pt-4 border-t border-[var(--color-border)]">
-            <Link
-              href="/admin"
-              className="text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)] inline-flex items-center gap-1.5"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Administrator? Manage Minimal View in Admin Controls</span>
             </Link>
           </div>
         </div>

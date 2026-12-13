@@ -71,18 +71,25 @@ export function HomeView() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/join"
-                className="min-h-[44px] px-6 py-3 rounded-xl bg-[#BB0000] hover:bg-[#8F0000] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-              >
-                <span>{t(UI_COPY.hero.ctaPrimary, lang)}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {!state.minimalView && (
+                <Link
+                  href="/join"
+                  className="min-h-[44px] px-6 py-3 rounded-xl bg-[#BB0000] hover:bg-[#8F0000] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>{t(UI_COPY.hero.ctaPrimary, lang)}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
               <Link
                 href="/charter"
-                className="min-h-[44px] px-6 py-3 rounded-xl border border-white/40 bg-black/40 hover:bg-black/60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className={`min-h-[44px] px-6 py-3 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
+                  state.minimalView
+                    ? 'bg-[#BB0000] hover:bg-[#8F0000]'
+                    : 'border border-white/40 bg-black/40 hover:bg-black/60'
+                }`}
               >
                 <span>{t(UI_COPY.hero.ctaSecondary, lang)}</span>
+                {state.minimalView && <ArrowRight className="w-4 h-4" />}
               </Link>
             </div>
           </motion.div>
@@ -157,25 +164,27 @@ export function HomeView() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
         <div
           className={`grid grid-cols-1 sm:grid-cols-2 ${
-            state.minimalView ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+            state.minimalView ? 'lg:grid-cols-2' : 'lg:grid-cols-4'
           } gap-4`}
         >
-          <Link
-            href="/join"
-            className="group rounded-2xl bg-[var(--color-surface-elevated)] border border-[var(--color-border)] p-5 hover:border-[var(--green-600)] transition-colors flex flex-col justify-between gap-3"
-          >
-            <div className="w-11 h-11 rounded-xl bg-[var(--green-50)] text-[var(--green-600)] flex items-center justify-center">
-              <UserPlus className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="font-display text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--green-600)] transition-colors">
-                {t(UI_COPY.quickCards.joinTitle, lang)}
-              </h2>
-              <p className="text-xs text-[var(--color-muted)] mt-1 leading-relaxed">
-                {t(UI_COPY.quickCards.joinDesc, lang)}
-              </p>
-            </div>
-          </Link>
+          {!state.minimalView && (
+            <Link
+              href="/join"
+              className="group rounded-2xl bg-[var(--color-surface-elevated)] border border-[var(--color-border)] p-5 hover:border-[var(--green-600)] transition-colors flex flex-col justify-between gap-3"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[var(--green-50)] text-[var(--green-600)] flex items-center justify-center">
+                <UserPlus className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--green-600)] transition-colors">
+                  {t(UI_COPY.quickCards.joinTitle, lang)}
+                </h2>
+                <p className="text-xs text-[var(--color-muted)] mt-1 leading-relaxed">
+                  {t(UI_COPY.quickCards.joinDesc, lang)}
+                </p>
+              </div>
+            </Link>
+          )}
 
           <Link
             href="/charter"

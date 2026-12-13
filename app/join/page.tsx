@@ -1,5 +1,10 @@
 import { JoinWizardView } from '@/components/join/JoinWizardView';
+import { MinimalViewGate } from '@/components/shared/MinimalViewGate';
 
 export default function JoinPage() {
-  return <JoinWizardView />;
+  return (
+    <MinimalViewGate moduleName="Join & Login">
+      <JoinWizardView />
+    </MinimalViewGate>
+  );
 }

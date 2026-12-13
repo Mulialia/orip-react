@@ -4,7 +4,7 @@ export const TEMP_ADMIN_CREDENTIALS = {
   displayName: 'Temporary Admin',
 } as const;
 
-export const LOCKED_MINIMAL_ROUTES = ['/i-government', '/aspirants', '/portal'] as const;
+export const LOCKED_MINIMAL_ROUTES = ['/i-government', '/aspirants', '/portal', '/join'] as const;
 
 export function verifyAdminCredentials(email: string, password: string): boolean {
   return (
